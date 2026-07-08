@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Programación Numérica</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <!-- Highlight.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark.min.css">
+    <style>
+        /* ===== RESET ===== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #0b0e1a;
+            color: #e0e6f0;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #141a2b; }
+        ::-webkit-scrollbar-thumb { background: #6c5ce7; border-radius: 4px; }
+
+        /* ===== PARTICLES ===== */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            background: rgba(12, 16, 28, 0.85);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            overflow-y: auto;
+            transition: 0.3s;
+        }
+        .sidebar::-webkit-scrollbar { width: 4px; }
+        .sidebar .logo-small {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #6c5ce7, #0984e3);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(108,92,231,0.4);
+        }
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            align-items: center;
+        }
+        .sidebar nav a {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            color: #8a9bb5;
+            font-size: 20px;
+            transition: 0.3s;
+            position: relative;
+        }
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background: rgba(108,92,231,0.2);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(108,92,231,0.15);
+        }
+        .sidebar nav a .tooltip {
+            position: absolute;
+            left: 70px;
+            background: #1e263a;
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+        .sidebar nav a:hover .tooltip {
+            opacity: 1;
+        }
+        .sidebar .bottom-icons {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main {
+            margin-left: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+        .hero .logos {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero .logos img {
+            height: 80px;
+            filter: drop-shadow(0 0 20px rgba(108,92,231,0.3));
+            transition: 0.4s;
+        }
+        .hero .logos img:hover {
+            transform: scale(1.08);
+            filter: drop-shadow(0 0 40px rgba(108,92,231,0.6));
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        .hero .subtitle {
+            font-size: 1.4rem;
+            color: #b0c4de;
+            margin-bottom: 8px;
+        }
+        .hero .typed-wrap {
+            font-size: 1.8rem;
+            color: #d0dcec;
+            min-height: 60px;
+        }
+        .hero .typed-wrap #typed {
+            color: #a29bfe;
+            font-weight: 600;
+        }
+        .hero .btn-hero {
+            margin-top: 30px;
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #6c5ce7, #0984e3);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px rgba(108,92,231,0.3);
+        }
+        .hero .btn-hero:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(108,92,231,0.5);
+        }
+
+        /* ===== SECCIONES ===== */
+        .section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-left: 6px solid #6c5ce7;
+            padding-left: 20px;
+            color: #fff;
+        }
+
+        /* ===== TARJETAS ===== */
+        .card-glass {
+            background: rgba(20, 28, 48, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            transition: 0.4s;
+            margin-bottom: 30px;
+        }
+        .card-glass:hover {
+            transform: translateY(-6px);
+            border-color: rgba(108,92,231,0.3);
+            box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+        }
+
+        /* ===== SOBRE MÍ ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        .about-grid .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6c5ce7, #0984e3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #fff;
+            box-shadow: 0 0 40px rgba(108,92,231,0.3);
+        }
+        .about-grid .info p {
+            margin: 6px 0;
+            font-size: 1.05rem;
+        }
+        .about-grid .info i {
+            width: 28px;
+            color: #a29bfe;
+        }
+
+        /* ===== UNIDADES (lista de ejercicios) ===== */
+        .unidad-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .unidad-lista .item-ej {
+            background: rgba(30, 40, 65, 0.5);
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+        }
+        .unidad-lista .item-ej:hover {
+            background: rgba(108,92,231,0.15);
+            border-color: #6c5ce7;
+            transform: translateX(4px);
+        }
+        .unidad-lista .item-ej i {
+            color: #a29bfe;
+            width: 20px;
+        }
+
+        /* ===== GALERÍA ===== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .galeria-grid .gal-item {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #141a2b;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #6c5ce7;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: 0.4s;
+        }
+        .galeria-grid .gal-item:hover {
+            transform: scale(1.02);
+            border-color: #6c5ce7;
+            box-shadow: 0 8px 30px rgba(108,92,231,0.2);
+        }
+
+        /* ===== ESTADÍSTICAS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px,1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .stats-grid .stat {
+            background: rgba(20,28,48,0.5);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .stats-grid .stat .num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #a29bfe;
+        }
+        .stats-grid .stat .label {
+            color: #8a9bb5;
+            font-size: 0.9rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: rgba(10,14,24,0.9);
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            color: #8a9bb5;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: #141a2b;
+            border-radius: 24px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+            position: relative;
+        }
+        .modal-box .close-modal {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .modal-box h2 {
+            color: #a29bfe;
+            margin-bottom: 15px;
+        }
+        .modal-box .meta {
+            color: #8a9bb5;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .modal-box .desc {
+            margin: 15px 0;
+            color: #c8d0dc;
+        }
+        .modal-box .code-block {
+            background: #0d1117;
+            border-radius: 12px;
+            padding: 16px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .modal-box .code-block pre {
+            margin: 0;
+        }
+        .modal-box .btn-download {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #6c5ce7;
+            color: #fff;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        .modal-box .btn-download:hover {
+            background: #5a4bd1;
+            transform: scale(1.02);
+        }
+
+        /* ===== BOTÓN SUBIR ===== */
+        #back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #6c5ce7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            transition: 0.3s;
+            box-shadow: 0 4px 20px rgba(108,92,231,0.4);
+            border: none;
+        }
+        #back-top.visible { opacity: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar { width: 60px; padding: 12px 0; }
+            .sidebar nav a { width: 40px; height: 40px; font-size: 16px; }
+            .sidebar .logo-small { width: 36px; height: 36px; font-size: 14px; }
+            .main { margin-left: 60px; }
+            .hero h1 { font-size: 2rem; }
+            .about-grid { grid-template-columns: 1fr; text-align: center; }
+            .about-grid .avatar { margin: 0 auto; }
+            .section { padding: 40px 20px; }
+            .unidad-lista { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero .logos img { height: 50px; }
+            .hero h1 { font-size: 1.5rem; }
+            .hero .typed-wrap { font-size: 1.2rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PROGRESS BAR -->
+    <div id="progress-bar"></div>
+
+    <!-- PARTICLES -->
+    <div id="particles-js"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="logo-small"><i class="fas fa-code"></i></div>
+        <nav>
+            <a href="#hero" class="active"><i class="fas fa-home"></i><span class="tooltip">Inicio</span></a>
+            <a href="#about"><i class="fas fa-user"></i><span class="tooltip">Sobre mí</span></a>
+            <a href="#mision"><i class="fas fa-bullseye"></i><span class="tooltip">Misión</span></a>
+            <a href="#vision"><i class="fas fa-eye"></i><span class="tooltip">Visión</span></a>
+            <a href="#intro"><i class="fas fa-book-open"></i><span class="tooltip">Introducción</span></a>
+            <a href="#unidad1"><i class="fas fa-layer-group"></i><span class="tooltip">Unidad I</span></a>
+            <a href="#unidad2"><i class="fas fa-layer-group"></i><span class="tooltip">Unidad II</span></a>
+            <a href="#programas"><i class="fas fa-laptop-code"></i><span class="tooltip">Programas</span></a>
+            <a href="#descargas"><i class="fas fa-download"></i><span class="tooltip">Descargas</span></a>
+            <a href="#galeria"><i class="fas fa-images"></i><span class="tooltip">Galería</span></a>
+            <a href="#contacto"><i class="fas fa-envelope"></i><span class="tooltip">Contacto</span></a>
+        </nav>
+        <div class="bottom-icons">
+            <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN ===== -->
+    <main class="main">
+
+        <!-- HERO -->
+        <section id="hero" class="hero" data-aos="fade-up" data-aos-duration="1200">
+            <div class="logos" data-aos="zoom-in" data-aos-delay="200">
+                <img src="logo_unap.png" alt="UNA">
+                <img src="logo_finesi.png" alt="FINESI">
+            </div>
+            <h1 data-aos="fade-up" data-aos-delay="400">Lenguaje De Programación III</h1>
+            <p class="subtitle" data-aos="fade-up" data-aos-delay="500">Portafolio Académico</p>
+            <div class="typed-wrap" data-aos="fade-up" data-aos-delay="600">
+                <span id="typed"></span>
+            </div>
+            <button class="btn-hero" data-aos="fade-up" data-aos-delay="700" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-arrow-right"></i> Entrar al Portafolio
+            </button>
+        </section>
+
+        <!-- SOBRE MÍ -->
+        <section id="about" class="section" data-aos="fade-up">
+            <h2 class="section-title">👩 Sobre mí</h2>
+            <div class="card-glass about-grid">
+                <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="info">
+                    <p><i class="fas fa-user"></i> <strong>Nombre:</strong> Luz Leidy Quispe Ito</p>
+                    <p><i class="fas fa-id-card"></i> <strong>Código:</strong> 240291</p>
+                    <p><i class="fas fa-envelope"></i> <strong>Correo:</strong> quispeitoluzleidy@gmail.com</p>
+                    <p><i class="fas fa-chalkboard-teacher"></i> <strong>Docente:</strong> Juan Reinaldo Paredes Quispe</p>
+                    <p><i class="fas fa-calendar-alt"></i> <strong>Semestre:</strong> V  2026-I</p>
+                    <p><i class="fas fa-users"></i> <strong>Grupo:</strong> A</p>
+                    <p><i class="fas fa-graduation-cap"></i> <strong>Especialidad:</strong> Ingeniería Estadística e Informática</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISIÓN -->
+        <section id="mision" class="section" data-aos="fade-right">
+            <h2 class="section-title">🎯 Misión</h2>
+            <div class="card-glass">
+                <p style="font-size:1.1rem; line-height:1.8;">
+                    <i class="fas fa-quote-left" style="color:#6c5ce7; font-size:2rem; vertical-align:middle; margin-right:10px;"></i>
+                    Formar profesionales y posgraduados calificados y competitivos; aportando a la sociedad los resultados de la investigación científica, tecnología y humanística, con identidad cultural y responsabilidad social, que contribuyan al desarrollo sostenible la región y el país.
+                </p>
+            </div>
+        </section>
+
+        <!-- VISIÓN -->
+        <section id="vision" class="section" data-aos="fade-left">
+            <h2 class="section-title">👁 Visión</h2>
+            <div class="card-glass">
+                <p style="font-size:1.1rem; line-height:1.8;">
+                    <i class="fas fa-quote-right" style="color:#6c5ce7; font-size:2rem; vertical-align:middle; margin-right:10px;"></i>
+                    Ser una institución de excelencia académica, acreditada y reconocida por la sociedad; con liderazgo en la región Andina, en el desarrollo de las ciencias; la tecnología y las humanidades; propiciando la revaloración cultural, la conservación del medio ambiente y el desarrollo sostenido del país.
+                </p>
+            </div>
+        </section>
+
+        <!-- INTRODUCCIÓN -->
+        <section id="intro" class="section" data-aos="fade-up">
+            <h2 class="section-title">📚 Introducción</h2>
+            <div class="card-glass">
+                <p style="font-size:1.05rem; line-height:1.8;">
+                    La programación numérica es el pilar fundamental para resolver problemas de ingeniería y ciencias mediante algoritmos computacionales. En este portafolio se recopilan los ejercicios y proyectos desarrollados durante el curso, abarcando desde fundamentos de programación en C/C++ hasta la implementación de métodos numéricos para la solución de ecuaciones, matrices y sistemas lineales. Cada unidad contiene ejercicios prácticos con su respectivo código, descripción y análisis de resultados.
+                </p>
+            </div>
+        </section>
+
+        <!-- UNIDAD I -->
+        <section id="unidad1" class="section" data-aos="fade-up">
+            <h2 class="section-title">📖 Unidad I - Arrays y Matrices</h2>
+            <div class="card-glass">
+                <div class="unidad-lista" id="lista-unidad1"></div>
+            </div>
+        </section>
+
+        <!-- UNIDAD II -->
+        <section id="unidad2" class="section" data-aos="fade-up">
+            <h2 class="section-title">📖 Unidad II - Cadenas y Funciones</h2>
+            <div class="card-glass">
+                <div class="unidad-lista" id="lista-unidad2"></div>
+            </div>
+        </section>
+
+        <!-- PROGRAMAS (estadísticas) -->
+        <section id="programas" class="section" data-aos="fade-up">
+            <h2 class="section-title">💻 Programas</h2>
+            <div class="stats-grid" id="stats-container">
+                <div class="stat"><div class="num" id="count-prog">0</div><div class="label">Programas</div></div>
+                <div class="stat"><div class="num" id="count-tareas">0</div><div class="label">Tareas</div></div>
+                <div class="stat"><div class="num" id="count-horas">0</div><div class="label">Horas de práctica</div></div>
+                <div class="stat"><div class="num">C/C++</div><div class="label">Lenguaje</div></div>
+            </div>
+        </section>
+
+        <!-- DESCARGAS -->
+        <section id="descargas" class="section" data-aos="fade-up">
+            <h2 class="section-title">📥 Descargas</h2>
+            <div class="card-glass">
+                <p>Puedes descargar todos los códigos fuente (.cpp) de los ejercicios directamente desde la ventana de cada ejercicio.</p>
+                <div style="margin-top:15px; display:flex; flex-wrap:wrap; gap:10px;" id="download-list"></div>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria" class="section" data-aos="fade-up">
+            <h2 class="section-title">📷 Galería</h2>
+            <div class="galeria-grid" id="galeria-grid">
+                <div class="gal-item"><i class="fas fa-chalkboard-teacher"></i> Clase</div>
+                <div class="gal-item"><i class="fas fa-flask"></i> Laboratorio</div>
+                <div class="gal-item"><i class="fas fa-users"></i> Exposición</div>
+                <div class="gal-item"><i class="fas fa-tasks"></i> Trabajos</div>
+                <div class="gal-item"><i class="fas fa-laptop"></i> Programación</div>
+                <div class="gal-item"><i class="fas fa-project-diagram"></i> Proyectos</div>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="section" data-aos="fade-up">
+            <h2 class="section-title">📞 Contacto</h2>
+            <div class="card-glass" style="text-align:center;">
+                <p><i class="fas fa-envelope" style="color:#6c5ce7;"></i> quispeitoluzleidy@gmail.com</p>
+                <p><i class="fas fa-phone" style="color:#6c5ce7;"></i> +51 987 654 321</p>
+                <p><i class="fab fa-github" style="color:#6c5ce7;"></i> github.com/luzquisp</p>
+                <div style="margin-top:15px; display:flex; gap:20px; justify-content:center; font-size:1.8rem;">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2025 - Portafolio de Programación Numérica - Luz Leidy Quispe Ito</p>
+            <p style="font-size:0.85rem; margin-top:6px;">Hecho con ❤️ y mucho código</p>
+        </footer>
+
+    </main>
+
+    <!-- ===== MODAL ===== -->
+    <div id="modal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 id="modal-title">Ejercicio</h2>
+            <div class="meta" id="modal-meta"></div>
+            <div class="desc" id="modal-desc"></div>
+            <div class="code-block" id="modal-code-container">
+                <pre><code id="modal-code" class="language-cpp"></code></pre>
+            </div>
+            <button class="btn-download" id="modal-download"><i class="fas fa-download"></i> Descargar .cpp</button>
+        </div>
+    </div>
+
+    <!-- BOTÓN VOLVER ARRIBA -->
+    <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>
+        // ===== PARTICLES =====
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: '#6c5ce7' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#6c5ce7', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: true, out_mode: 'out' }
+            },
+            interactivity: {
+                events: { onhover: { enable: true, mode: 'repulse' } }
+            }
+        });
+
+        // ===== AOS =====
+        AOS.init({ duration: 800, once: true, offset: 80 });
+
+        // ===== TYPED =====
+        new Typed('#typed', {
+            strings: ['Lenguaje C/C++', 'Métodos Numéricos', 'Algoritmos y Lógica', 'Proyectos de Ingeniería'],
+            typeSpeed: 60,
+            backSpeed: 40,
+            loop: true
+        });
+
+        // ===== PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = height > 0 ? (scrollTop / height) * 100 : 0;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            // back-top
+            const btn = document.getElementById('back-top');
+            if (scrollTop > 300) btn.classList.add('visible');
+            else btn.classList.remove('visible');
+        });
+
+        // ===== DATOS DE EJERCICIOS =====
+        const ejercicios = [
+            // Unidad I - Arrays
+            { id: 'prog01', unidad: 1, tipo: 'Programa', titulo: 'P01 - Multiplicación de Matrices', desc: 'Multiplica dos matrices (m×n) y (n×r).', codigo: '/* prog01.cpp */\n#include <iostream>\nusing namespace std;\nint main() {\n    cout << "Hola mundo";\n    return 0;\n}', archivo: 'prog01.cpp' },
+            { id: 'prog02', unidad: 1, tipo: 'Programa', titulo: 'P02 - Matriz Aumentada', desc: 'Ingresa una matriz n×n y muestra la matriz aumentada con la identidad.', codigo: '/* prog02.cpp */\n#include <stdio.h>\nint main() {\n    printf("Matriz aumentada");\n    return 0;\n}', archivo: 'prog02.cpp' },
+            { id: 'prog03', unidad: 1, tipo: 'Programa', titulo: 'P03 - Matriz Inversa (Gauss-Jordan)', desc: 'Calcula la inversa de una matriz mediante Gauss-Jordan.', codigo: '/* prog03.cpp */\n#include <iostream>\n// ...', archivo: 'prog03.cpp' },
+            { id: 'prog04', unidad: 1, tipo: 'Programa', titulo: 'P04 - Sistema de Ecuaciones (AX=V)', desc: 'Resuelve sistema lineal AX = V usando inversa.', codigo: '/* prog04.cpp */\n#include <iostream>\n// ...', archivo: 'prog04.cpp' },
+            { id: 'prog05', unidad: 1, tipo: 'Programa', titulo: 'P05 - Método Directo Gauss-Jordan', desc: 'Resuelve sistema por Gauss-Jordan directo.', codigo: '/* prog05.cpp */\n#include <iostream>\n// ...', archivo: 'prog05.cpp' },
+            // Tareas Unidad I
+            { id: 'tar01', unidad: 1, tipo: 'Tarea', titulo: 'Tarea 1 - Suma de matrices', desc: 'Suma de dos matrices.', codigo: '/* tar01.cpp */\n// ...', archivo: 'tar01.cpp' },
+            { id: 'tar02', unidad: 1, tipo: 'Tarea', titulo: 'Tarea 2 - Matriz transpuesta', desc: 'Calcula la transpuesta de una matriz.', codigo: '/* tar02.cpp */\n// ...', archivo: 'tar02.cpp' },
+            // Unidad II - Cadenas y Funciones
+            { id: 'prog09', unidad: 2, tipo: 'Programa', titulo: 'P09 - Longitud de cadena', desc: 'Usa strlen() para mostrar la longitud.', codigo: '/* prog09.cpp */\n#include <string.h>\n// ...', archivo: 'prog09.cpp' },
+            { id: 'prog10', unidad: 2, tipo: 'Programa', titulo: 'P10 - Concatenar cadenas', desc: 'Usa strcat() para unir cadenas.', codigo: '/* prog10.cpp */\n#include <string.h>\n// ...', archivo: 'prog10.cpp' },
+            { id: 'tar10', unidad: 2, tipo: 'Tarea', titulo: 'Tarea 10 - strcpy y strcat', desc: 'Concatenar apellidos y nombres.', codigo: '/* tar10.cpp */\n// ...', archivo: 'tar10.cpp' },
+            { id: 'tar11', unidad: 2, tipo: 'Tarea', titulo: 'Tarea 11 - Ordenar cadenas', desc: 'Ordena tres cadenas alfabéticamente.', codigo: '/* tar11.cpp */\n// ...', archivo: 'tar11.cpp' },
+            { id: 'tar12', unidad: 2, tipo: 'Tarea', titulo: 'Tarea 12 - Concatenar 7 palabras', desc: 'Une 7 palabras en una sola variable.', codigo: '/* tar12.cpp */\n// ...', archivo: 'tar12.cpp' },
+            { id: 'prog19', unidad: 2, tipo: 'Programa', titulo: 'P19 - Máximo de dos números', desc: 'Función para encontrar el mayor de dos números.', codigo: '/* prog19.cpp */\n#include <iostream>\nint max(int a,int b){ return a>b?a:b; }\nint main(){...}', archivo: 'prog19.cpp' },
+            { id: 'prog20', unidad: 2, tipo: 'Programa', titulo: 'P20 - Plantilla valor absoluto', desc: 'Plantilla de función para valor absoluto.', codigo: '/* prog20.cpp */\ntemplate <class T>\nT abs(T x){ return x<0?-x:x; }', archivo: 'prog20.cpp' },
+            { id: 'prog21', unidad: 2, tipo: 'Programa', titulo: 'P21 - Multiplicar con variables globales', desc: 'Función que multiplica dos números usando variables globales.', codigo: '/* prog21.cpp */\n// ...', archivo: 'prog21.cpp' },
+            { id: 'prog22', unidad: 2, tipo: 'Programa', titulo: 'P22 - Función potencia', desc: 'Calcula la potencia de un número.', codigo: '/* prog22.cpp */\n// ...', archivo: 'prog22.cpp' },
+            { id: 'prog23', unidad: 2, tipo: 'Programa', titulo: 'P23 - Plantilla de despliegue', desc: 'Muestra diferentes tipos de datos con una sola función.', codigo: '/* prog23.cpp */\n// ...', archivo: 'prog23.cpp' },
+            { id: 'prog24', unidad: 2, tipo: 'Programa', titulo: 'P24 - Paso por referencia', desc: 'Modifica dos números usando referencia.', codigo: '/* prog24.cpp */\n// ...', archivo: 'prog24.cpp' },
+            { id: 'prog25', unidad: 2, tipo: 'Programa', titulo: 'P25 - Suma y producto por referencia', desc: 'Devuelve suma y producto por referencia.', codigo: '/* prog25.cpp */\n// ...', archivo: 'prog25.cpp' },
+            { id: 'prog26', unidad: 2, tipo: 'Programa', titulo: 'P26 - Intercambiar variables', desc: 'Intercambia dos valores usando referencia.', codigo: '/* prog26.cpp */\n// ...', archivo: 'prog26.cpp' },
+            { id: 'prog27', unidad: 2, tipo: 'Programa', titulo: 'P27 - Conversión de segundos', desc: 'Convierte segundos a horas, minutos y segundos.', codigo: '/* prog27.cpp */\n// ...', archivo: 'prog27.cpp' },
+            { id: 'prog28', unidad: 2, tipo: 'Programa', titulo: 'P28 - Cuadrado de vector', desc: 'Calcula el cuadrado de cada elemento de un vector.', codigo: '/* prog28.cpp */\n// ...', archivo: 'prog28.cpp' },
+            { id: 'prog29', unidad: 2, tipo: 'Programa', titulo: 'P29 - Suma de vector', desc: 'Suma los elementos de un vector.', codigo: '/* prog29.cpp */\n// ...', archivo: 'prog29.cpp' },
+            { id: 'prog30', unidad: 2, tipo: 'Programa', titulo: 'P30 - Cambiar signo de vector', desc: 'Cambia el signo de todos los elementos.', codigo: '/* prog30.cpp */\n// ...', archivo: 'prog30.cpp' },
+            { id: 'prog31', unidad: 2, tipo: 'Programa', titulo: 'P31 - Matriz 2x1 cuadrado', desc: 'Eleva al cuadrado los elementos de una matriz 2x1.', codigo: '/* prog31.cpp */\n// ...', archivo: 'prog31.cpp' },
+            { id: 'prog32', unidad: 2, tipo: 'Programa', titulo: 'P32 - Multiplicación con funciones', desc: 'Multiplica matrices usando funciones.', codigo: '/* prog32.cpp */\n// ...', archivo: 'prog32.cpp' },
+            { id: 'prog33', unidad: 2, tipo: 'Programa', titulo: 'P33 - Estructura Persona', desc: 'Solicita y muestra datos de una estructura Persona.', codigo: '/* prog33.cpp */\n// ...', archivo: 'prog33.cpp' },
+            { id: 'prog34', unidad: 2, tipo: 'Programa', titulo: 'P34 - Suma de complejos', desc: 'Suma dos números complejos usando estructura.', codigo: '/* prog34.cpp */\n// ...', archivo: 'prog34.cpp' },
+            { id: 'prog35', unidad: 2, tipo: 'Programa', titulo: 'P35 - Punteros básicos', desc: 'Muestra valor y dirección de memoria.', codigo: '/* prog35.cpp */\n// ...', archivo: 'prog35.cpp' },
+            { id: 'prog36', unidad: 2, tipo: 'Programa', titulo: 'P36 - Vector con punteros', desc: 'Muestra valores y direcciones de un vector.', codigo: '/* prog36.cpp */\n// ...', archivo: 'prog36.cpp' },
+            { id: 'prog37', unidad: 2, tipo: 'Programa', titulo: 'P37 - Pares con punteros', desc: 'Muestra números pares y sus direcciones.', codigo: '/* prog37.cpp */\n// ...', archivo: 'prog37.cpp' },
+            { id: 'prog38', unidad: 2, tipo: 'Programa', titulo: 'P38 - Asignación dinámica', desc: 'Usa new y delete para arreglo dinámico.', codigo: '/* prog38.cpp */\n// ...', archivo: 'prog38.cpp' },
+            { id: 'prog39', unidad: 2, tipo: 'Programa', titulo: 'P39 - Intercambio con punteros', desc: 'Intercambia dos números usando punteros.', codigo: '/* prog39.cpp */\n// ...', archivo: 'prog39.cpp' },
+            { id: 'prog40', unidad: 2, tipo: 'Programa', titulo: 'P40 - Máximo con punteros', desc: 'Halla el máximo de un vector usando punteros.', codigo: '/* prog40.cpp */\n// ...', archivo: 'prog40.cpp' },
+            { id: 'prog41', unidad: 2, tipo: 'Programa', titulo: 'P41 - Ordenar vector dinámico', desc: 'Ordena un vector dinámico ascendentemente.', codigo: '/* prog41.cpp */\n// ...', archivo: 'prog41.cpp' },
+            { id: 'prog42', unidad: 2, tipo: 'Programa', titulo: 'P42 - Vocales con punteros', desc: 'Cuenta vocales en un nombre usando punteros.', codigo: '/* prog42.cpp */\n// ...', archivo: 'prog42.cpp' },
+            { id: 'prog43', unidad: 2, tipo: 'Programa', titulo: 'P43 - Matriz dinámica', desc: 'Ingresa y muestra una matriz dinámica con doble puntero.', codigo: '/* prog43.cpp */\n// ...', archivo: 'prog43.cpp' },
+        ];
+
+        // ===== RENDER LISTAS =====
+        function renderLista(unidad, containerId) {
+            const container = document.getElementById(containerId);
+            const items = ejercicios.filter(e => e.unidad === unidad);
+            container.innerHTML = items.map(e => `
+                <div class="item-ej" onclick="openModal('${e.id}')">
+                    <i class="fas fa-${e.tipo === 'Programa' ? 'file-code' : 'tasks'}"></i>
+                    ${e.titulo}
+                </div>
+            `).join('');
+        }
+        renderLista(1, 'lista-unidad1');
+        renderLista(2, 'lista-unidad2');
+
+        // ===== ESTADÍSTICAS =====
+        document.getElementById('count-prog').textContent = ejercicios.filter(e => e.tipo === 'Programa').length;
+        document.getElementById('count-tareas').textContent = ejercicios.filter(e => e.tipo === 'Tarea').length;
+        document.getElementById('count-horas').textContent = Math.round(ejercicios.length * 2.5);
+
+        // ===== MODAL =====
+        function openModal(id) {
+            const ej = ejercicios.find(e => e.id === id);
+            if (!ej) return;
+            document.getElementById('modal-title').textContent = ej.titulo;
+            document.getElementById('modal-meta').textContent = `${ej.tipo} - Unidad ${ej.unidad}`;
+            document.getElementById('modal-desc').textContent = ej.desc;
+            document.getElementById('modal-code').textContent = ej.codigo;
+            document.getElementById('modal-download').onclick = () => {
+                const blob = new Blob([ej.codigo], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = ej.archivo;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            document.getElementById('modal').classList.add('active');
+            setTimeout(() => hljs.highlightAll(), 100);
+        }
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+        // Cerrar modal con ESC
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+        // Cerrar al hacer clic fuera
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ===== DESCARGA DIRECTA (lista) =====
+        const dlContainer = document.getElementById('download-list');
+        ejercicios.forEach(e => {
+            const btn = document.createElement('button');
+            btn.className = 'btn-download';
+            btn.style.margin = '4px';
+            btn.innerHTML = `<i class="fas fa-file-code"></i> ${e.archivo}`;
+            btn.onclick = () => {
+                const blob = new Blob([e.codigo], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = e.archivo;
+                a.click();
+                URL.revokeObjectURL(url);
+            };
+            dlContainer.appendChild(btn);
+        });
+
+        // ===== BUSCADOR (simple) =====
+        // Agregar campo de búsqueda en el hero o en la barra lateral
+        const searchInput = document.createElement('input');
+        searchInput.type = 'text';
+        searchInput.placeholder = '🔍 Buscar ejercicio...';
+        searchInput.style.cssText = 'position:fixed; top:20px; right:100px; z-index:9999; padding:10px 20px; border-radius:30px; border:1px solid #6c5ce7; background:rgba(12,16,28,0.8); color:#fff; backdrop-filter:blur(8px); width:240px; font-size:0.9rem;';
+        document.body.appendChild(searchInput);
+        searchInput.addEventListener('input', function() {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('.item-ej').forEach(el => {
+                const txt = el.textContent.toLowerCase();
+                el.style.display = txt.includes(q) ? 'flex' : 'none';
+            });
+        });
+
+        console.log('✅ Portafolio cargado correctamente');
+    </script>
+</body>
+</html>
